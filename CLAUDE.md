@@ -68,7 +68,7 @@ After significant changes (new/removed game modes, dependencies, commands, card 
 
 This repo is the exception to the workspace rule: it has no service on this box, so `npm run dev`
 (5173, plus the relay on 9001) really is how you see it, and `preview_start` with a launch.json
-name is fine here. Everything else in [../CLAUDE.md](../CLAUDE.md) rule 7 still holds. Look at it
+name is fine here. Everything else in [../CLAUDE.md](../CLAUDE.md) rules 3 and 4 still hold. Look at it
 in **the server's real Chrome first** (`mcp__claude-in-chrome__*`: check
 `list_connected_browsers`, then `tabs_context_mcp` and `navigate`), and only after saying in your
 reply that Chrome failed fall back to the sandboxed Browser pane. Do not start a dev server for a

@@ -274,7 +274,6 @@ export default function Charades(): ReactElement {
   function hostStartGuessing(peerId: string) {
     const gs = gameStateRef.current
     if (gs.phase !== 'prep' || peerId !== gs.describerId) return
-    // eslint-disable-next-line react-hooks/purity -- host-only event handler, never runs during render
     const turnDeadline = Date.now() + ROUND_DURATION_MS
     broadcastAndApply({ type: 'guessing-started', turnDeadline })
     startTurnTimer()
@@ -684,7 +683,6 @@ export default function Charades(): ReactElement {
   const amOnActiveTeam = me?.team === gs.activeTeam
   const describerPlayer = players.find((p) => p.peerId === gs.describerId)
   const secondsLeft = gs.turnDeadline !== null
-    // eslint-disable-next-line react-hooks/purity -- countdown tick re-renders every 500ms to refresh this
     ? Math.max(0, Math.ceil((gs.turnDeadline - Date.now()) / 1000))
     : null
   const teamLabel = (t: Team) => (t === 'red' ? 'Red' : 'Blue')
