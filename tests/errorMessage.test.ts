@@ -2,12 +2,9 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { errorMessage } from '../src/multiplayer/errorMessage.ts'
 
-test('returns the message of an Error', () => {
-  assert.equal(errorMessage(new Error('boom')), 'boom')
-})
-
-test('returns the message of an Error subclass, like PeerJS PeerError', () => {
+test('returns the message of an Error or a subclass, like PeerJS PeerError', () => {
   class PeerLike extends Error {}
+  assert.equal(errorMessage(new Error('boom')), 'boom')
   assert.equal(errorMessage(new PeerLike('lost')), 'lost')
 })
 

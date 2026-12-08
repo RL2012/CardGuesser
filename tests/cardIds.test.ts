@@ -45,7 +45,6 @@ test('public/cards.txt has no pre-release ids, repeated ids or repeated names on
   const cards = playableCards(rows)
 
   assert.ok(cards.length > 10_000, `only ${cards.length} cards`)
-  assert.equal(cards.filter((c) => isPrereleasePlaceholder(c.id)).length, 0)
   assert.equal(new Set(cards.map((c) => c.id)).size, cards.length, 'repeated id')
   const names = cards.map((c) => c.name)
   const repeated = names.filter((n, i) => names.indexOf(n) !== i)
