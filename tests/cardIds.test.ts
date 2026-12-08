@@ -77,3 +77,16 @@ test('every public/cards.txt row has 16 columns and parseable sets JSON', () => 
     [],
   )
 })
+
+// Trivia Blitz and Card Wordle show the archetype to players, and both writers trim and collapse
+// whitespace. 77157846 once shipped with ' supports_archetypes    Power Patron'.
+test('no public/cards.txt archetype has leading, trailing or repeated spaces', () => {
+  const bad = readFileSync(new URL('../public/cards.txt', import.meta.url), 'utf8')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((row) => row.split('|'))
+    .filter((columns) => /^\s|\s$|\s\s/.test(columns[9] ?? ''))
+    .map((columns) => `${columns[0]} '${columns[9]}'`)
+  assert.deepEqual(bad, [])
+})

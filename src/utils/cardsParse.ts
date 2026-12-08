@@ -13,6 +13,12 @@ export function parseTcgPrice(s: string | undefined): number | null {
   return isNaN(n) || n <= 0 ? null : n
 }
 
+// Trims a text column and collapses whitespace runs to one space, as both writers do, so an
+// upstream value like ' supports_archetypes    Power Patron' never reaches a game mode.
+function cleanText(s: string | undefined): string {
+  return (s ?? '').replace(/\s+/g, ' ').trim()
+}
+
 // Flat file format (columns 0–15):
 // id|name|frameType|type|attribute|atk|def|level|race|archetype|sets(JSON)|banTcg|views|viewsWeek|tcgDate|tcgplayerPrice
 export function parseLine(line: string): Card {
@@ -25,20 +31,20 @@ export function parseLine(line: string): Card {
   }
   return applyDataFix({
     id: parseInt(p[0]),
-    name: p[1] ?? '',
-    frameType: p[2] ?? '',
-    type: p[3] ?? '',
-    attribute: p[4] ?? '',
+    name: cleanText(p[1]),
+    frameType: cleanText(p[2]),
+    type: cleanText(p[3]),
+    attribute: cleanText(p[4]),
     atk: parseNum(p[5]),
     def: parseNum(p[6]),
     level: parseNum(p[7]),
-    race: p[8] ?? '',
-    archetype: p[9] || null,
+    race: cleanText(p[8]),
+    archetype: cleanText(p[9]) || null,
     cardSets,
-    banTcg: p[11] || null,
+    banTcg: cleanText(p[11]) || null,
     views: parseInt(p[12]) || 0,
     viewsWeek: parseInt(p[13]) || 0,
-    tcgDate: p[14] || null,
+    tcgDate: cleanText(p[14]) || null,
     tcgplayerPrice: parseTcgPrice(p[15]),
   })
 }

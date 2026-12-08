@@ -73,3 +73,14 @@ test('a ban status, broken sets JSON and a zero price come through as expected',
   assert.equal(card.tcgDate, null)
   assert.equal(card.tcgplayerPrice, null)
 })
+
+test('text columns are trimmed and whitespace runs collapse to one space', () => {
+  const card = parseLine(
+    '77157846| Shade the  Obscure |effect_pendulum|Pendulum Effect Monster|DARK|1000|1000|4|Fairy|' +
+      ' supports_archetypes    Power Patron|[]||5|1|2024-01-01|',
+  )
+  assert.equal(card.name, 'Shade the Obscure')
+  assert.equal(card.archetype, 'supports_archetypes Power Patron')
+  assert.equal(card.race, 'Fairy')
+  assert.equal(parseLine('1|X|spell|Spell Card||||| Normal |   |[]||0|0||').archetype, null)
+})

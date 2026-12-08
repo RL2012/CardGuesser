@@ -20,8 +20,14 @@ const { data } = await res.json()
 console.log(`Got ${data.length} cards.`)
 
 // A pipe or newline in a value would shift every later column. YGOProDeck has served both (card
-// 77157846's archetype held a pipe), so drop them, as YgoDomainBuilder's export does.
-const stripDelimiters = (value) => String(value).replace(/[|\r\n]/g, '')
+// 77157846's archetype held a pipe), so drop them, as YgoDomainBuilder's export does. Then trim and
+// collapse whitespace runs to one space: that same archetype came out as
+// ' supports_archetypes    Power Patron', and Trivia Blitz and Card Wordle show it to players.
+const stripDelimiters = (value) =>
+  String(value)
+    .replace(/[|\r\n]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
 
 // Format: id|name|frameType|type|attribute|atk|def|level|race|archetype|sets(JSON)|banTcg|views|viewsWeek|tcgDate|tcgplayerPrice
 const lines = data.map((c) => {
