@@ -111,6 +111,10 @@ npm run format       # Prettier
 npm run fetch-cards  # Manual fallback: regenerate public/cards.txt from YGOProDeck alone
 ```
 
+`npm run dev` starts Vite on 5173 and the WebSocket relay (`scripts/relay-server.mjs`) on 9001 together. The husky pre-commit hook runs ESLint, so a lint failure aborts the commit (`npm run lint:fix` fixes most of it).
+
+**Tests.** `npm test` runs `node --test` with no test framework installed. Node 24 strips the TypeScript types itself, so a file under test must import with explicit `.ts` extensions or have no imports. The suite is small and has no coverage target. It covers card-id filtering, the 16-column `cards.txt` parser, checks on the published `public/cards.txt`, Trivia Blitz's highest ATK question, the relay peer's connect timeout and `destroy()`, `shutDownLobby`, `errorMessage`, and a check that no static import from `main.tsx` reaches PeerJS or a game mode. The `cards.txt` checks catch structural damage from YgoDomainBuilder's sync (see Deployment below); a wrong price, ban status or stat still passes.
+
 Card data is pre-fetched into `public/cards.txt` (pipe-delimited, 16 columns: `id|name|frameType|type|attribute|atk|def|level|race|archetype|sets(JSON)|banTcg|views|viewsWeek|tcgDate|tcgplayerPrice`) so the app doesn't need to hit the API on every load. You normally don't refresh it by hand: YgoDomainBuilder's manual "Update All Card Info" sync rewrites it and pushes it, which deploys it (see "Card data sync" below).
 
 ---
